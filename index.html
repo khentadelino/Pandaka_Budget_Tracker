@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pandaka - Budget Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..900;1,9..40,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img src="./Pandaka_logo.png" alt="logo" />
+        <h1>Pandaka</h1>
+      </div>
+
+      <div class="btn btn-primary" onclick="showAddForm()">
+        <h4>Add Transaction</h4>
+      </div>
+    </header>
+
+    <div class="summary">
+      <div class="summary__card--income">
+        <h3 class="card--label">Income</h3>
+        <h2 class="card__amount--income">₱0.00</h2>
+      </div>
+      <div class="summary__card--expenses">
+        <h3 class="card--label">Expenses</h3>
+        <h2 class="card__amount--expenses">₱0.00</h2>
+      </div>
+      <div class="summary__card--balance">
+        <h3 class="card--label">Balance</h3>
+        <h2 class="card__amount--balance">₱0.00</h2>
+      </div>
+    </div>
+
+    <div class="add-form" id="add-form" style="display: none">
+      <div class="section-header" style="margin-bottom: 20px; padding: 0">
+        <div class="section-title">New Transaction</div>
+        <div class="type-toggle">
+          <button
+            class="type-btn active-income"
+            id="btn-income"
+            onclick="setType('income')"
+          >
+            Income
+          </button>
+          <button
+            class="type-btn"
+            id="btn-expense"
+            onclick="setType('expense')"
+          >
+            Expense
+          </button>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <input
+            class="form-input"
+            id="desc"
+            type="text"
+            placeholder="e.g. Grocery run…"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-select" id="category">
+            <option>Salary</option>
+            <option>Freelance</option>
+            <option>Business</option>
+            <option>Investment</option>
+            <option>Gift</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Amount (₱)</label>
+          <input
+            class="form-input"
+            id="amount"
+            type="number"
+            placeholder="0.00"
+            min="0"
+            step="0.01"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input class="form-input" id="date" type="date" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" style="opacity: 0">_</label>
+          <button class="btn btn-primary" onclick="addTransaction()">
+            ADD
+          </button>
+          <button class="btn btn-secondary" onclick="hideAddForm()">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRANSACTIONS -->
+    <div class="section-header">
+      <div class="section-title">Transactions</div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setFilter('all', this)">
+          All
+        </button>
+        <button class="filter-btn" onclick="setFilter('income', this)">
+          Income
+        </button>
+        <button class="filter-btn" onclick="setFilter('expense', this)">
+          Expenses
+        </button>
+      </div>
+    </div>
+    <div class="transactions" id="tx-list"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
